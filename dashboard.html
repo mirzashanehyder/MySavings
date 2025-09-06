@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - MyBank</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+    body {
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+    .dashboard-container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    .balance-box {
+      background-color: #f1f1f1;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 1.5rem;
+      margin: 20px 0;
+    }
+    .btn-nav {
+      margin: 10px;
+      border-radius: 20px;
+      width: 120px;
+    }
+    .footer {
+      background: linear-gradient(to right, #2c3e50, #4ca1af);
+  color: #f1f1f1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  margin-top: auto;
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+}
+.footer p {
+  margin: 0;
+  text-align: center;
+}
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-dark  px-4 w-100">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="logo.jpeg" alt="MySaving Logo" width="50" height="50" class="d-inline-block align-text-top rounded-circle me-2">
+      <span class="fw-bold text-light">MySaving</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+  </nav>
+  <div class="dashboard-container">
+    <h2 id="welcomeText">Welcome, User</h2>
+    <div class="balance-box">
+      Account Balance: ₹<span id="balance">00.00</span>
+    </div>
+
+    <div class="d-flex justify-content-center flex-wrap">
+      <a href="transfer.html" class="btn btn-primary btn-nav">Transfer</a>
+      <a href="history.html" class="btn btn-secondary btn-nav">History</a>
+      <a href="profile.html" class="btn btn-info text-white btn-nav">Profile</a>
+    </div>
+
+    <button class="btn btn-danger mt-4" id="logoutBtn">Logout</button>
+  </div>
+  <div class="footer">
+    <p>&copy; 2025 MySaving. All rights reserved.</p>
+    <p>Designed with ❤️ by Team MySaving</p>
+  </div>
+
+  <script>
+   // Check if user is logged in
+const isLoggedIn = localStorage.getItem("isLoggedIn");
+const user = localStorage.getItem("loggedInUser");
+
+if (!isLoggedIn || isLoggedIn !== "true") {
+  window.location.href = "login.html"; // Redirect if not logged in
+}
+
+// Display welcome message
+document.getElementById("welcomeText").textContent = `Welcome, ${user}`;
+
+// Generate or fetch balance specific to the logged-in user
+let usersdetails = JSON.parse(localStorage.getItem("usersdetails")) || [];
+let currentUser = usersdetails.find(u => u.username === user);
+
+if (!currentUser.balance) {
+  // Generate random balance for the user if not already set
+  //currentUser.balance = Math.floor(Math.random() * 50000 + 5000); // ₹5000 - ₹55,000
+  localStorage.setItem("usersdetails", JSON.stringify(usersdetails)); // Save updated user details
+}
+
+document.getElementById("balance").textContent = currentUser.balance;
+
+// Logout functionality
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  //localStorage.clear();
+  window.location.href = "login.html";
+});
+  </script>
+</body>
+</html>

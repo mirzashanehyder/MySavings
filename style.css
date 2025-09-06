@@ -1,0 +1,36 @@
+/* Style for index.html landing page */
+.landing-container {
+    text-align: center;
+    padding: 50px;
+  }
+  
+  .landing-container h1 {
+    font-size: 2.5rem;
+    color: #0077cc;
+  }
+  
+  .landing-container p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 30px;
+  }
+  
+  .buttons .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 10px;
+    background-color: #0077cc;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
+  
+  .buttons .btn:hover {
+    background-color: #005fa3;
+  }
+  .buttonind{
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
